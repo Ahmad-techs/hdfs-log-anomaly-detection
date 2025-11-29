@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+pip-wheel-metadata/
+dist/
+build/
+.vscode/
+.idea/
+*.csv
