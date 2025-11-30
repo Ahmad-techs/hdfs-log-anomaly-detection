@@ -9,3 +9,6 @@ build/
 .vscode/
 .idea/
 *.csv
+*.pkl
+*.joblib
+mlruns

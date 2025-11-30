@@ -1,0 +1,39 @@
+schema: '2.0'
+stages:
+  preprocess:
+    cmd: python -m src.preprocess
+    deps:
+    - path: data/raw/hdfs.csv
+      hash: md5
+      md5: 2317193b0588840b686a989f7a58c095
+      size: 53099247
+    - path: src/preprocess.py
+      hash: md5
+      md5: af0ccf6722a46aa196a7945cf06d0c99
+      size: 481
+    outs:
+    - path: data/processed/hdfs_processed.csv
+      hash: md5
+      md5: d2ee98378a50c232a579c02dbed373de
+      size: 6255
+  train:
+    cmd: python -m src.train --run_name iter1 --nu 0.05 --gamma scale && python 
+      -m src.train --run_name iter2 --nu 0.1 --gamma scale
+    deps:
+    - path: data/processed/hdfs_processed.csv
+      hash: md5
+      md5: d2ee98378a50c232a579c02dbed373de
+      size: 6255
+    - path: src/train.py
+      hash: md5
+      md5: 2aab64be227e097a0d49342378e2201c
+      size: 2752
+    outs:
+    - path: models/hdfs_ocsvm_iter1.joblib
+      hash: md5
+      md5: 67c6e647435490ddc6d971394368bb74
+      size: 2463
+    - path: models/hdfs_ocsvm_iter2.joblib
+      hash: md5
+      md5: 3dbc8f18a7bb5f8922445e95e934a472
+      size: 3215
