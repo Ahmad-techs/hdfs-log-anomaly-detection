@@ -11,7 +11,7 @@ def preprocess(df):
     return df
 
 def main():
-    df = load_data(DATA_DIR / "raw" / "hdfs.csv")
+    df = load_data(DATA_DIR / "raw" / "hdfs_subset.csv")
     df = preprocess(df)
     df.to_csv(DATA_DIR / "processed" / "hdfs_processed.csv", index=False)
 
