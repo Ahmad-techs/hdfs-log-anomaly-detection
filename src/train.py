@@ -7,6 +7,9 @@ from sklearn.metrics import (
     precision_score, recall_score, f1_score, accuracy_score, confusion_matrix, precision_recall_curve
 )
 from matplotlib import pyplot as plt
+from sklearn import set_config
+
+set_config(transform_output="pandas")
 
 def apply_scaler(scaler, X_train, X_val):
     X_train_scaled = scaler.fit_transform(X_train)
@@ -63,6 +66,7 @@ def main(args):
     X_train = new_df[new_df['Label'] == 1].drop(columns='Label')
     scaler = MinMaxScaler()
     X_train, X_val = apply_scaler(scaler, X_train, X_val)
+    print(X_train.columns)
     joblib.dump(scaler, args.output_path / f"scaler.joblib")
     mlflow.set_experiment("HDFS_OCSVM")
     with mlflow.start_run(run_name=args.run_name):

@@ -14,3 +14,7 @@ stages:
       outs:
       - models/hdfs_ocsvm_iter1.joblib
       - models/hdfs_ocsvm_iter2.joblib
+  inference:
+    cmd: python -m src.inference
+    deps:
+      - src/inference.py

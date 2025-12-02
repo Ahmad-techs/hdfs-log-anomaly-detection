@@ -1,5 +1,6 @@
 # src/api.py
 import numpy as np
+import pandas as pd
 from fastapi import FastAPI
 from pydantic import BaseModel
 import joblib
@@ -23,7 +24,7 @@ def predict(log: HDFSLog):
     events = log.Events
     if len(events) < 29:
         events.extend([0] * (29 - len(log.Events)))
-    X = np.array([events])
+    X = pd.DataFrame([{f"E{i+1}": e for i, e in enumerate(events)}])
     X_scaled = scaler.transform(X)
 
     pred = model.predict(X_scaled)

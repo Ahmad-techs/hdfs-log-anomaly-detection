@@ -26,14 +26,21 @@ stages:
       size: 6255
     - path: src/train.py
       hash: md5
-      md5: 8e25464efb127a646185b537536e869a
-      size: 3492
+      md5: f1ff331264dc30baea5f2c28e4da5a58
+      size: 3593
     outs:
     - path: models/hdfs_ocsvm_iter1.joblib
       hash: md5
-      md5: 67c6e647435490ddc6d971394368bb74
-      size: 2463
+      md5: 3bd8ad36522e4999e7481c5987b02751
+      size: 2879
     - path: models/hdfs_ocsvm_iter2.joblib
       hash: md5
-      md5: 3dbc8f18a7bb5f8922445e95e934a472
-      size: 3215
+      md5: 35a81058c46e245ed039109b1d0afa2d
+      size: 3631
+  inference:
+    cmd: python -m src.inference
+    deps:
+    - path: src/inference.py
+      hash: md5
+      md5: c579d496ef2f2936796eea2d47a7a33f
+      size: 1364
